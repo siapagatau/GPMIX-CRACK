@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><link rel="stylesheet" href="common.css">
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}#app{position:fixed;left:0;right:0;bottom:0;top:0;background:transparent;font-family:-apple-system,Roboto,sans-serif}
+#app .sh{position:absolute}#app .ov{position:absolute}
+/* 0.8.10 (LIST 175, realme C55): a mixer taller than the screen was cut at the top (the sheet hangs from the bottom). Now the page scrolls up / down:
+   the sheet sits at the bottom when it fits, else it starts at the top and the rest is reached by scrolling. Editors and the fader pop stay on the screen. */
+#app{overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;overscroll-behavior:contain}
+#app .sh{position:relative;margin-top:auto;flex:none;left:auto;right:auto;bottom:auto}#app .ov,#app .pop{position:fixed}
+/* LIST 223: input on top, mute + name as a foot at the bottom of every strip */
+.chin{flex:none;height:44px;display:flex;align-items:center;justify-content:center;background:#2d2d31;border-bottom:1px solid #151517;overflow:hidden;white-space:nowrap}
+.chin.two{flex-direction:column;gap:2px}.chin .gn{margin:0 auto!important}.chin select{margin:0!important;max-width:calc(100% - 6px)!important;height:22px!important}.chin span{color:#909098;font-size:9px}
+.mfoot{flex:none;margin-top:auto;position:sticky;bottom:0;z-index:1;background:#38383c}
+.mutesec{display:flex;gap:3px;padding:4px 3px;border-top:1px solid #151517}
+.mutesec button{height:28px;min-width:0;flex:1}.mutesec button.solo{background:#2d2d31;color:#909098;border:1px solid #151517;border-radius:3px;font-size:10px;font-weight:600;padding:0}
+.mutesec button.solo.on{background:#e0c040;border-color:#e0c040;color:#101014}#app:not(.land) .tbar{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px!important;padding:0 6px 6px!important}
+#app:not(.land) .tbar button{width:100%;min-width:0;padding:0!important;overflow:hidden}
+#app .c .mfoot .nm b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}#app:not(.land) .tbar button[data-dock]{display:none!important}.mutesec button.sg1{flex:0 0 24px}
+#app .c .mfoot .nm{height:28px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#4a4a50;border-top:1px solid #151517;border-bottom:0;overflow:hidden}
+#app.land .chin{height:40px}#app.land .mutesec{padding:2px 3px}#app.land .mutesec button{height:22px}#app.land .c .mfoot .nm{height:24px}
+#app.land .v2side.two{width:98px}#app.land .v2side.two .ig{display:grid!important;grid-template-columns:1fr 1fr;gap:2px}
+#app.land .v2side::-webkit-scrollbar{display:none}
+/* LIST 229: upright on a low screen the strips scroll inside the sheet, toolbar and channel names stay visible */
+#app:not(.land) .sh{display:flex;flex-direction:column;max-height:100%;min-height:0}#app:not(.land) .gr{flex:0 1 auto;min-height:0;overflow:auto;align-items:flex-start}#app:not(.land) .tbar{flex:none}
+</style></head><body><div id="app"></div>
+<script src="shim.js"></script><script src="common.js"></script><script src="i18n.js"></script><script src="strip.js"></script><script src="mixer.js"></script><script src="bridge.js"></script><script src="audio.js"></script><script src="player.js"></script><script src="scene_data.js"></script><script src="manual.js"></script><script src="panels.js"></script><script src="meter.js"></script>
+<script>
+var lastLand=null;function build(){var land=window.innerWidth>window.innerHeight;lastLand=land;var a=document.getElementById('app');a.innerHTML='';a.className=land?'land':'';window.__mixer=AM.mountMixer(a,land,{app:true});a.scrollTop=a.scrollHeight;if(AM.syncAll)AM.syncAll();if(window.AndroidEngine&&AndroidEngine.uiReady)AndroidEngine.uiReady()}
+document.getElementById('app').addEventListener('click',function(e){if(e.target===this&&window.AndroidEngine&&AndroidEngine.closeMixer)AndroidEngine.closeMixer()});   /* 0.7.88 (LIST 125): a tap on the video above the mixer closes it (set before build: never skipped) */
+build();var rt;function typingNow(){var f=document.activeElement;return !!f&&(f.tagName=='TEXTAREA'||(f.tagName=='INPUT'&&!/^(range|checkbox|radio|button|file)$/.test(f.type)))}function turned(){clearTimeout(rt);rt=setTimeout(function(){if(!typingNow()&&(window.innerWidth>window.innerHeight)!==lastLand)build()},200)}window.addEventListener('resize',turned);document.addEventListener('focusout',function(){setTimeout(turned,300)});   /* LIST 432: never rebuild while a text box has the focus */   /* 0.7.57 (LIST 61): rebuild only when the orientation changes: the keyboard (a resize) rebuilt the mixer and closed the Scene name box */
+</script></body></html>

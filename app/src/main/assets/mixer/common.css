@@ -1,0 +1,158 @@
+/* Android Mixer mockup - shared style (GP Mix Lite palette, flat) */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#18181b;color:#d8d8dc;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px}
+.page{max-width:900px;margin:0 auto;padding:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}
+.nav a,.nav button{font-size:12px;padding:5px 10px;border-radius:6px;border:1px solid #34343a;background:#26262a;color:#d8d8dc;text-decoration:none;cursor:pointer}
+.nav a.on,.nav button.on{border-color:#70a0e0;color:#fff;background:#34343c}
+.wrap{display:flex;justify-content:center}
+/* phone frames */
+.ph{position:relative;width:380px;height:780px;background:#38383c;border-radius:30px;overflow:hidden;border:6px solid #2a2a2e;display:flex;flex-direction:column}
+.ph.land{width:780px;height:380px}
+.sb{height:24px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:11px;color:#b0b0b8;background:#2d2d31}
+.hd{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#2d2d31;border-bottom:1px solid #151517}
+.hd .t{flex:1;min-width:0}.hd b{display:block;font-size:15px;font-weight:500;color:#fff}.hd span{font-size:10px;color:#909098}
+.by{height:28px;padding:0 12px;border-radius:4px;font-size:11px;font-weight:500;color:#fff;background:#4a4a50;border:1px solid #70a0e0;box-shadow:0 0 5px #70a0e066;cursor:pointer}
+.by.off{color:#6a6a72;background:#2d2d31;border-color:#151517;box-shadow:none}
+.cl{font-size:20px;color:#b0b0b8;cursor:pointer;padding:4px;background:none;border:0;line-height:1}
+.body{flex:1;overflow:auto;padding:8px 10px 14px}
+.body.off{opacity:.45}
+.tip{font-size:10px;color:#909098;margin-top:8px;line-height:1.5}
+/* editor */
+.gph{background:#1a1a1e;border:1px solid #151517;border-radius:4px;margin-bottom:6px}
+.gph svg{display:block;width:100%;height:auto;touch-action:none}
+.pg{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.pg div{padding:6px 9px;font-size:11px;font-weight:500;border-radius:4px;background:#2d2d31;border:1px solid #151517;color:#909098;cursor:pointer}
+.pg div.on{color:#fff;background:#4a4a50;border-color:#70a0e0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.bdg{font-size:11px;padding:3px 9px;border-radius:12px;border:1px solid #70a0e0;color:#70a0e0;display:flex;align-items:center;gap:6px}
+.bdg.g{border-color:#40c040;color:#40c040}
+.bdg i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.grp{margin:6px 0 2px;font-size:10px;letter-spacing:.1em;color:#909098}
+.pr{display:flex;flex-wrap:wrap;gap:6px 0;background:#333338;border:1px solid #151517;border-radius:4px;padding:6px 2px}
+.p{width:25%;display:flex;flex-direction:column;align-items:center;font-size:10px;color:#909098;touch-action:none;text-align:center}
+.land .p{width:12.5%}
+.p svg{cursor:ns-resize}.p .pv{color:#fff;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.p .en{margin-top:10px;font-size:11px;padding:7px 4px;border-radius:4px;background:#4a4a50;border:1px solid #151517;color:#fff;cursor:pointer;min-width:60px;text-align:center}
+.p .en.off{background:#2d2d31;color:#6a6a72}
+.dim{opacity:.35}
+/* mixer */
+.c{flex:none;background:#38383c;border:1px solid #151517;display:flex;flex-direction:column;user-select:none}
+.nm{background:linear-gradient(#3a3a40,#2a2a2e);border-top:1px solid #54545c;border-bottom:1px solid #101012;box-shadow:0 1px 2px #0007;text-align:center;padding:3px 0 4px}   /* 1.0.5 (LIST 287): raised 3D name, static CSS only (no blur, no animation) */
+.nm b{display:block;color:#fff;font-size:11px;font-weight:500}
+.nm span{display:block;color:#909098;font-size:8px;min-height:15px;box-sizing:border-box}
+.sec{background:#333338;border-bottom:1px solid #151517;padding:2px 2px 4px}
+.st{font-size:8px;letter-spacing:.06em;color:#909098;text-align:center;margin:0 0 2px;text-transform:uppercase}
+.k{display:flex;flex-direction:column;align-items:center;font-size:8px;color:#b0b0b8;touch-action:none;line-height:1;white-space:nowrap}
+.kh{padding:3px;touch-action:none;cursor:pointer;line-height:0}
+.k span{margin-top:-2px;text-decoration:underline;text-decoration-color:#6a6a72;text-underline-offset:2px}
+.fd{display:flex;gap:1px;justify-content:center;margin-top:13px}
+@media (orientation:landscape){.fd{margin-top:0}}   /* 2.0.0 (LIST 339): in landscape the 13 px pushed the tab row off the top */
+.scl{position:relative;font-size:8px;color:#909098}
+.scl span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
+.trk{position:relative;touch-action:none;cursor:ns-resize;flex:none}
+.trk:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#101014;border:1px solid #5a5a62;border-radius:3px}
+.cap{position:absolute;left:0;right:0;margin-top:-17px;background:#2a2a2f;border:1px solid #6a6a72;border-radius:4px}
+.cap i{position:absolute;left:3px;right:3px;top:50%;height:2px;margin-top:-1px;background:#fff}
+.trk.kn{display:flex;align-items:center;justify-content:center}.trk.kn:before{display:none}   /* 0.7.97: fader as knob */
+.cap:before,.cap:after{content:"";position:absolute;left:3px;right:3px;height:4px;border-top:1px solid #4a4a52;border-bottom:1px solid #4a4a52}
+.cap:before{top:5px}.cap:after{bottom:5px}
+.mw{background:#0c0c0e;border:1px solid #5a5a62;border-radius:2px;display:flex;gap:1px;padding:2px}
+.mt{flex:1;display:flex;flex-direction:column-reverse;background:#101014}
+.mt i{flex:1}
+.vb{margin:4px auto 0;width:56px;height:17px;background:#1a1a1e;border:1px solid #5a5a62;border-radius:3px;text-align:center;font-size:10px;font-weight:500;line-height:15px;color:#fff;font-variant-numeric:tabular-nums}
+.ig{display:flex;flex-direction:column;gap:2px;padding:0 3px}
+.ib{height:19px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:#6a6a72;background:#2d2d31;border:1px solid #151517;border-radius:3px;cursor:pointer;touch-action:manipulation}
+.ib.on{color:#fff;background:#4a4a50;border-color:#70a0e0;box-shadow:0 0 4px #70a0e066}
+.pop{position:absolute;width:52px;height:160px;background:#2d2d31;border:1px solid #70a0e0;border-radius:14px;box-shadow:0 4px 14px #000a;display:none;flex-direction:column;align-items:center;padding:8px 0;gap:6px;z-index:30;color:#e8e8f0;font-size:11px}
+.pop.on{display:flex}
+.pop .pt{flex:1;width:10px;background:#101014;border-radius:5px;position:relative}
+.pop .pt i{position:absolute;bottom:0;left:0;right:0;background:#70a0e0;border-radius:5px}
+.sh{position:absolute;left:0;right:0;bottom:0;background:#3f3f44;border-top:1px solid #151517;box-shadow:0 -6px 16px #0008;border-radius:16px 16px 0 0;padding:2px 4px 10px;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);color:#d8d8dc;z-index:20}
+.sh.open{transform:none}
+.grab{width:44px;height:4px;border-radius:2px;background:#6a6a72;margin:5px auto 6px;cursor:pointer}
+.gr{display:flex;gap:3px;justify-content:center}
+.ov{position:absolute;left:0;right:0;bottom:0;background:#38383c;border-top:1px solid #151517;box-shadow:0 -6px 16px #0008;border-radius:16px 16px 0 0;transform:translateY(105%);transition:transform .25s cubic-bezier(.2,.8,.2,1);z-index:25;display:flex;flex-direction:column;overflow:hidden}
+.ov.open{transform:none}
+/* browser stuff */
+.ab{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#1e1e22;color:#b0b0b8;font-size:12px}
+.ab .u{flex:1;background:#2d2d31;border-radius:16px;padding:4px 12px;color:#909098}
+.vol{position:absolute;right:8px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#38383c;border:1px solid #151517;border-radius:20px;padding:8px 0;width:28px;transition:width .15s,padding .15s;cursor:pointer;touch-action:none;color:#d8d8dc;z-index:5}
+.vol .tr{width:4px;height:44px;background:#101014;border-radius:2px;position:relative;transition:all .15s}
+.vol .tr i{position:absolute;bottom:0;left:0;right:0;background:#b0b0b8;border-radius:2px}
+.vol .pc{font-size:11px;color:#b0b0b8;display:none;white-space:nowrap}
+.vol.open{width:60px;padding:12px 0}.vol.open .tr{width:10px;height:120px}.vol.open .pc{display:block}
+.gear{position:absolute;right:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#38383c;color:#e8e8f0;border:1px solid #151517;opacity:.8;cursor:pointer;z-index:5;font-size:16px}
+.btn{height:34px;padding:0 14px;border-radius:4px;background:#4a4a50;border:1px solid #151517;color:#fff;font-size:12px;font-weight:500;cursor:pointer}
+.btn.pri{border-color:#70a0e0}
+.list{display:flex;flex-direction:column;gap:4px}
+.row{display:flex;align-items:center;gap:10px;background:#333338;border:1px solid #151517;border-radius:4px;padding:8px 10px;font-size:12px}
+.row.sel{border-color:#70a0e0;background:#3a3a40}
+.row small{color:#909098;display:block;font-size:10px}
+
+/* 0.7.30: while a knob is dragged a second finger (fine) must not scroll or zoom */
+body.knobdrag,body.knobdrag *{touch-action:none!important}
+
+/* 0.7.46: portrait = Scene + Setelan on the left, Audio on the right, so the collapse handle in the middle is never hit by mistake */
+@media (orientation:portrait){.tbar .tb-l{margin-right:auto}}
+/* 0.7.71 (LIST 94): Denoise Latency buttons; the chosen one dark + white (pressed-button rule) */
+.p .lsg{display:flex;gap:4px;margin-top:10px}.p .lsg span{flex:1;font-size:11px;padding:7px 6px;border-radius:4px;background:#4a4a50;border:1px solid #151517;color:#c8c8d0;cursor:pointer;text-align:center;white-space:nowrap}.p .lsg span.on{background:#e8e8ec;color:#111;border-color:#fff;font-weight:700}.p .lsg span:focus{outline:2px solid #70a0e0}
+
+/* 1.0.0: Undo / Redo / Preset bar of the plugin editors */
+.etb{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}.etb button{height:32px;padding:0 12px;font-size:13px;border-radius:6px;cursor:pointer;border:1px solid #151517;background:#3a3a3f;color:#fff}.etb button:disabled{opacity:.4;cursor:default}
+/* 1.0.5 (LIST 254): empty insert slot "+" and the CPU dot of a heavy plug-in */
+.ib.emp{color:#8a8a92;background:transparent;border:1px dashed #5a5a62;font-size:15px}
+.ib{position:relative}.ib .cpu{position:absolute;right:3px;top:0;font-size:6px;color:#c8b060;font-style:normal}
+
+/* 1.0.5 (LIST 287): raised 3D look of the channel strip, static CSS only (gradients, 1 px light / dark lines, one small shadow: no blur filters, no animation) */
+.c{background:linear-gradient(#424247,#323236);box-shadow:inset 1px 0 0 #4e4e54,inset -1px 0 0 #27272a,0 1px 3px #0008}
+.sec{background:linear-gradient(#3a3a41,#2d2d32);border-top:1px solid #4a4a52}
+.ib:not(.emp){background:linear-gradient(#37373c,#27272b);box-shadow:inset 0 1px 0 #4c4c54,0 1px 1px #0007}
+.ib.on{background:linear-gradient(#5a5a62,#43434b);box-shadow:inset 0 1px 0 #70707a,0 0 4px #70a0e066}
+.btn{background:linear-gradient(#55555b,#3f3f45);box-shadow:inset 0 1px 0 #6a6a72,0 1px 1px #0007}
+
+/* 1.0.5: the same raised 3D look for the app panels (Setelan, Rekam, Scene, Akun, SG Link / Get SG Link, store). Static CSS only (gradients, 1 px light / dark lines, one small shadow).
+   "html " in front raises the specificity above the panels' own <style> blocks, which come later in the page. Borders and the blue / red / green accents stay as the panels set them. */
+html .sp .r,html .ac .r,html .sgp .box{background:linear-gradient(#3d3d43,#2f2f34);box-shadow:inset 0 1px 0 #4c4c54,0 1px 3px #0008}
+html .sp .btn,html .ac .btn,html .sgp .k,html .sgp .pair .k{background:linear-gradient(#55555b,#3f3f45);box-shadow:inset 0 1px 0 #6a6a72,0 1px 1px #0007}
+html .sp .btn:active,html .ac .btn:active,html .sgp .k:active{background:linear-gradient(#3f3f45,#4a4a50);box-shadow:inset 0 1px 2px #000a}
+html .sgp .k.on,html .sp .seg span.on{background:linear-gradient(#6a8fd0,#3f66aa);color:#fff;box-shadow:inset 0 1px 0 #9ab8ee,0 0 4px #70a0e066}
+html .sp .seg,html .sp input[type=text],html .ac input,html .sgp input,html .sgp select{box-shadow:inset 0 1px 3px #000a}
+html .sp .sw{box-shadow:inset 0 1px 3px #000a}
+html .sp .sw i{background:linear-gradient(#b4b4bc,#7c7c84);box-shadow:0 1px 2px #000a}
+html .sp .sw.on i{background:linear-gradient(#70e070,#2f9a2f)}
+html .sgp .k:disabled,html .sp .btn:disabled,html .ac .btn:disabled{opacity:.45}
+
+/* 2.0.0 (LIST 342): Harmonizer editor, same arrangement as the desktop window */
+.land .hm{display:flex;gap:8px;align-items:flex-start}.land .hm>div{flex:1;min-width:0}
+.hc{background:#333338;border:1px solid #151517;border-top-color:#54545c;border-radius:5px;box-shadow:0 1px 3px #0008;margin-bottom:6px;padding:0 6px 6px}
+.hc>h4{margin:0 -6px 6px;padding:4px 8px;font-size:10px;letter-spacing:.1em;color:#c8c8d0;background:linear-gradient(#3a3a40,#2a2a2e);border-bottom:1px solid #101012;border-radius:5px 5px 0 0}
+.hl{display:flex;align-items:center;gap:6px;margin-bottom:6px}.hl:last-child{margin-bottom:0}
+.hm .p,.land .hm .p{width:auto;flex:1;min-width:0}
+.hm .p.side,.land .hm .p.side{flex:0 0 76px}
+.hm .p .lsg{margin-top:0;width:100%;gap:3px}.hm .p .lsg span{padding:8px 2px}
+.hw{flex:1;min-width:0}.hw>.p{margin-bottom:6px}
+.hm .p.km,.land .hm .p.km{flex:0 0 112px}.hm .p.km>span{display:none}.hm .p.km .lsg span{font-size:10px}
+.hm select{height:30px;font-size:14px;background:#2a2a2e;color:#fff;border:1px solid #151517;border-radius:4px;min-width:0}.hm select.sc{flex:1}
+.hm button{font-family:inherit;color:#c8c8d0;background:#4a4a50;border:1px solid #151517;border-radius:4px;cursor:pointer;padding:0;touch-action:manipulation}
+.hm button.on{background:#e8e8ec;color:#111;border-color:#fff;font-weight:700}
+.hlb{font-size:9px;color:#909098;letter-spacing:.06em}
+.hsw{display:flex;gap:3px;flex:1}.hsw button{flex:1;height:30px;font-size:11px}
+.hm .vh,.hm .vr{display:grid;grid-template-columns:50px minmax(0,1fr) 62px 62px;gap:4px;align-items:center}
+.hm .vh{font-size:9px;color:#909098;text-align:center;letter-spacing:.06em;margin-bottom:2px}
+.hm .vr{border-top:1px solid #222226;padding:5px 0}
+.hm .vr .p>span:last-child{display:none}
+.vn{text-align:center}.vn b{font-size:12px;color:#fff;display:block;margin-bottom:3px}
+.ms{display:flex;gap:2px;justify-content:center}.hm .ms button{width:23px;height:26px;font-size:11px}
+.hm .ms .m.on{background:#e04040;color:#fff;border-color:#ff8080}.hm .ms .s.on{background:#e0c040;color:#202020;border-color:#fff0a0}
+.st{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.sr{display:flex;gap:4px;align-items:center}.hm .sr button{width:34px;height:32px;font-size:17px}.hm .sr button.iv{width:40px;font-size:14px;color:#fff;background:#2a2a2e;border-color:#4a4a50;font-variant-numeric:tabular-nums}
+.st small{font-size:10px;color:#909098;white-space:nowrap}.st small i{color:#ffd070;font-style:normal;font-weight:700;margin-left:5px}
+.hm .tone{gap:0;align-items:flex-start}
+/* LIST 417: fader lock beside the dB box; bright when locked */
+.flr{display:flex;gap:2px;justify-content:center;align-items:center;margin-top:4px}.flr .vb{margin:0;width:38px;flex:none}
+.flk{position:relative;flex:none;width:18px;height:19px;padding:0;border:1px solid #151517;border-radius:3px;background:#2d2d31;color:#909098;display:flex;align-items:center;justify-content:center}
+.flk.on{background:#e0c040;border-color:#e0c040;color:#101014}.flk:after{content:"";position:absolute;left:-1px;right:-1px;top:-5px;bottom:-5px}
+
+.ib .lb{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px;box-sizing:border-box}   /* LIST 479: the full plug-in name, no number */

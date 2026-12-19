@@ -1,0 +1,4 @@
+Daftar filter yang dibundel di app ini (assets/adblock):
+- EasyList dan EasyPrivacy (https://easylist.to) - dilisensikan ganda GNU GPLv3 dan Creative Commons BY-SA 3.0. Dipakai apa adanya sebagai data; kredit: tim EasyList.
+- Peter Lowe's Ad and tracking server list (https://pgl.yoyo.org/adservers/) - gratis dipakai dengan atribusi.
+Mesin filter (FilterEngine.kt) dan skrip YouTube (youtube_adblock.js) adalah kode milik pengembang app ini.

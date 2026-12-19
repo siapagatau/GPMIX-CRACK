@@ -1,0 +1,1 @@
+-keepclassmembers class com.gpmix.app.** { @android.webkit.JavascriptInterface <methods>; }

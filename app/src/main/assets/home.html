@@ -1,0 +1,25 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beranda</title>
+<style>html,body{margin:0;background:#38383c;color:#d8d8dc;font-family:-apple-system,Roboto,sans-serif}.w{max-width:520px;margin:0 auto;padding:28px 18px}
+h1{font-size:18px;font-weight:500;text-align:center;margin:12px 0 18px;color:#fff}
+form{display:flex;gap:8px}input{flex:1;height:44px;border-radius:22px;border:1px solid #151517;background:#2d2d31;color:#fff;padding:0 16px;font-size:15px;outline:none}input:focus{border-color:#70a0e0}
+button{height:44px;padding:0 18px;border-radius:22px;border:1px solid #151517;background:#4a4a50;color:#fff;font-size:14px}
+.g{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}.t{flex:0 0 calc((100% - 30px)/4);min-width:0;box-sizing:border-box;background:#2d2d31;border:1px solid #151517;border-radius:12px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#d8d8dc;text-decoration:none;font-size:11px}.t b{font-size:20px;font-weight:500;color:#fff}
+p{font-size:11px;color:#909098;text-align:center;margin-top:28px;line-height:1.5}</style></head><body><div class="w">
+<h1>Cari atau ketik alamat</h1>
+<form action="https://www.google.com/search" method="get"><input name="q" type="search" placeholder="Cari di web" autocomplete="off" autocapitalize="off"><button type="submit">Cari</button></form>
+<div class="g" id="marks"></div>
+<p>Pemblokir iklan dan pelacak aktif. Ketuk ikon perisai di bilah atas untuk mematikannya di satu situs.</p></div>
+<script>/* 1.0.5 (LIST 236): the three fixed tiles are ordinary bookmarks now (seeded once by the app), so every tile can be moved; the grid is centred. 0.7.89 (LIST 119): bookmark tiles, given by the app; hold a tile = rename / delete (native dialog) */
+function gpkMarks(list){var g=document.getElementById('marks');g.innerHTML='';(list||[]).forEach(function(m,i){if(!/^https?:\/\//i.test(m.u))return;var a=document.createElement('a');a.className='t';a.href=m.u;a.setAttribute('data-noi18n','');a.title=m.u;
+ var b=document.createElement('b');b.textContent=m.g||(m.t||'?').charAt(0).toUpperCase();var s=document.createElement('span');s.textContent=m.t;s.style.cssText='max-width:100%;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box';a.appendChild(b);a.appendChild(s);
+ a.style.minWidth='0';a.dataset.i=i;var tm=null,held=false,armed=false,moved=false,x0=0,y0=0,orig=[];function edit(){held=true;location.href='gpmark://edit/'+i}
+ /* LIST 282: hold = lift (yellow outline), drag = move, release without moving = the edit dialog (as moving a channel in the mixer) */
+ function lift(on){armed=on;a.style.outline=on?'2px solid #e0c040':'';a.style.outlineOffset='-2px';a.style.position=on?'relative':'';a.style.zIndex=on?'2':''}
+ a.addEventListener('touchstart',function(e){held=false;moved=false;var t=e.touches[0];x0=t.clientX;y0=t.clientY;orig=[].map.call(g.querySelectorAll('a.t'),function(x){return +x.dataset.i});clearTimeout(tm);tm=setTimeout(function(){lift(true);if(navigator.vibrate)try{navigator.vibrate(20)}catch(z){}},550)},{passive:true});
+ a.addEventListener('touchmove',function(e){var t=e.touches[0];if(!armed){if(Math.abs(t.clientX-x0)+Math.abs(t.clientY-y0)>10)clearTimeout(tm);return}
+  e.preventDefault();if(!moved&&Math.abs(t.clientX-x0)+Math.abs(t.clientY-y0)<10)return;moved=true;
+  var o=document.elementFromPoint(t.clientX,t.clientY);o=o&&o.closest&&o.closest('a.t');if(!o||o===a||o.parentNode!==g)return;
+  var l=[].slice.call(g.querySelectorAll('a.t')),p=l.indexOf(a),q=l.indexOf(o);if(p<q)g.insertBefore(a,o.nextSibling);else g.insertBefore(a,o)},{passive:false});
+ function done(cancel){clearTimeout(tm);if(!armed)return;var m=moved;lift(false);held=true;if(cancel)return;if(m){var p=[].indexOf.call(g.querySelectorAll('a.t'),a),to=orig[p],from=i;if(to!==undefined&&to!==from)location.href='gpmark://move/'+from+'/'+to}else edit()}
+ a.addEventListener('touchend',function(){done(false)});a.addEventListener('touchcancel',function(){done(true)});
+ a.addEventListener('click',function(e){if(held){e.preventDefault();held=false}});a.addEventListener('contextmenu',function(e){e.preventDefault();clearTimeout(tm);if(!held&&!armed)edit()});g.appendChild(a)})}</script></body></html>
